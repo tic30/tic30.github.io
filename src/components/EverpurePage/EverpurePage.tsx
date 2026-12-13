@@ -111,13 +111,14 @@ const EverpurePage: React.FC<EverpurePageProps> = ({ illustrations = {} }) => {
     return (
         <>
             <Typography variant="h4" sx={{ pb: 4 }}>
-                UI Engineer @ Everpure
+                Agentic UI Engineer @ Everpure
             </Typography>
             <Typography sx={{ mb: 5 }}>
                 I work at Everpure as a Member of Technical Staff on the AI Infrastructure team. I
                 build the front end of a retrieval-augmented generation (RAG) data platform: a data
                 ingestion app, a unified React and Angular micro-frontend platform, Model Context
-                Protocol (MCP) servers, and a shared React component library.
+                Protocol (MCP) servers, and a shared React component library that powers AI composed
+                UI.
             </Typography>
             <Box
                 sx={{

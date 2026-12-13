@@ -1,4 +1,4 @@
-import { Box, colors, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import BlogCard, { type BlogType } from './BlogCard';
 
@@ -65,7 +65,7 @@ const Blogs: React.FC = () => (
                 sx={{
                     display: ['none', null, null, 'block'],
                     mt: 'calc(50% - 12px)',
-                    color: colors.grey[500],
+                    color: 'text.secondary',
                 }}
             />
         </Box>

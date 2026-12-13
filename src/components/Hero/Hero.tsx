@@ -110,7 +110,7 @@ const Hero: React.FC<HeroProps> = ({ visual }) => {
                     }}
                 >
                     A{' '}
-                    <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
+                    <Box component="span" sx={{ color: 'text.accent', fontWeight: 700 }}>
                         front end
                     </Box>{' '}
                     biased full-stack engineer. Member of Technical Staff at Everpure, 8+ years

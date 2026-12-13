@@ -1,4 +1,4 @@
-import { Box, colors, Paper, Typography } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
 import {
     rolesContainerStyle,
     boxContainerStyle,
@@ -63,7 +63,7 @@ const OtherWorks: React.FC = () => {
                         </Paper>
                     </LightTooltip>
                 ))}
-                <MoreHorizIcon sx={{ mt: 7, color: colors.grey[500] }} />
+                <MoreHorizIcon sx={{ mt: 7, color: 'text.secondary' }} />
             </Box>
         </>
     );

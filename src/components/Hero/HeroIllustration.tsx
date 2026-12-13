@@ -77,7 +77,7 @@ const HeroIllustration = (props: SVGProps<SVGSVGElement>) => (
             <path
                 d="M124.267,362.131,149.3,363.8l-1.667,25.034L122.6,387.165Zm23.873,2.683-22.857-1.522-1.522,22.857,22.857,1.522Z"
                 transform="translate(358.137 84.274)"
-                fill="var(--illo-muted-strong, #ccc)"
+                fill="var(--illo-outline, #ccc)"
             />
             <path
                 d="M3.824,0H16.837a3.824,3.824,0,0,1,3.824,3.824V16.837a3.824,3.824,0,0,1-3.824,3.824H3.824A3.824,3.824,0,0,1,0,16.837V3.824A3.824,3.824,0,0,1,3.824,0Z"
@@ -87,7 +87,7 @@ const HeroIllustration = (props: SVGProps<SVGSVGElement>) => (
             <path
                 d="M244.152,276.51l5.271,24.529-24.529,5.271-5.271-24.529Zm3.975,23.692-4.812-22.4-22.4,4.812,4.812,22.4Z"
                 transform="translate(353.878 88.032)"
-                fill="var(--illo-muted-strong, #ccc)"
+                fill="var(--illo-outline, #ccc)"
             />
             <path
                 d="M3.824,0H16.837a3.824,3.824,0,0,1,3.824,3.824V16.837a3.824,3.824,0,0,1-3.824,3.824H3.824A3.824,3.824,0,0,1,0,16.837V3.824A3.824,3.824,0,0,1,3.824,0Z"
@@ -97,7 +97,7 @@ const HeroIllustration = (props: SVGProps<SVGSVGElement>) => (
             <path
                 d="M252.187,385.156l-18.311,17.151L216.724,384l18.311-17.151Zm-18.261,15.61,16.719-15.66-15.66-16.719-16.719,15.66Z"
                 transform="translate(354.006 84.067)"
-                fill="var(--illo-muted-strong, #ccc)"
+                fill="var(--illo-outline, #ccc)"
             />
             <g transform="translate(679.481 321.66)">
                 <path

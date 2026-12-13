@@ -4,6 +4,7 @@ import { type SystemStyleObject } from '@mui/system';
 import { Outlet, useLocation } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
 import { indeedProjects } from '../../constants';
+import { panelShadow } from '../../theme';
 
 const thumbnailCardRotate = 11;
 const thumbnailCardSx: SystemStyleObject = {
@@ -34,6 +35,9 @@ const Dock: React.FC = () => {
     const theme = useTheme();
     const location = useLocation();
     const currentPage = location.pathname.split('/').at(-1);
+    // Light: inactive cards show the frosted card fill of the Paper beneath.
+    const inactiveBg =
+        theme.palette.mode === 'light' ? 'transparent' : theme.palette.background.default;
     const thumbnailCardHoverSx: SystemStyleObject = {
         '&:hover, &.active': {
             opacity: '1',
@@ -45,9 +49,7 @@ const Dock: React.FC = () => {
         height: '100%',
         p: 0,
         color: active ? theme.palette.text.invert : theme.palette.text.primary,
-        backgroundColor: active
-            ? theme.palette.background.invert
-            : theme.palette.background.default,
+        backgroundColor: active ? theme.palette.background.invert : inactiveBg,
         '&:hover': {
             backgroundColor: theme.palette.background.invert,
             color: theme.palette.text.invert,
@@ -101,7 +103,7 @@ const Dock: React.FC = () => {
                             sx={{
                                 ...titleSx,
                                 p: 4,
-                                backgroundColor: theme.palette.background.default,
+                                backgroundColor: inactiveBg,
                                 fontColor: theme.palette.text.secondary,
                             }}
                         >
@@ -128,8 +130,13 @@ const Projects: React.FC = () => (
                 borderRadius: 0,
                 borderStartStartRadius: [0, '2rem', '5rem'],
                 borderEndStartRadius: [0, '2rem', '5rem'],
-                boxShadow: 'none',
+                boxShadow: panelShadow,
                 flexGrow: 1,
+                // Same translucent panel as the home page sections.
+                backgroundColor: 'background.light',
+                backgroundImage: 'none',
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
             }}
         >
             <Outlet />

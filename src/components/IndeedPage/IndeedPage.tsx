@@ -4,23 +4,29 @@ import { topStorySx, storiesSx, storyDivider } from './IndeedPage.style';
 import { type Theme } from '@mui/system';
 import { indeedProjects } from '../../constants';
 import BlogCard from '../Blogs/BlogCard';
+import { chipColors } from '../../theme';
 
-const indeedStories = [
+type ChipColor = 'primary' | 'secondary' | 'warning';
+
+const indeedStories: { title: string; chips: string[]; chipColor: ChipColor; content: string }[] = [
     {
         title: 'Maintain UI Component Library @Indeed',
         chips: ['Community'],
+        chipColor: 'primary',
         content:
             'I maintain one of the mostly adopted Indeed internal UI libraries. It is community based and I am there to encourage and guide contributors. We made sure each library has clear documentation and passes the highest standard of code quality, performance and accessibility check.',
     },
     {
         title: 'Improve engineering efficiency',
         chips: ['Productivity'],
+        chipColor: 'secondary',
         content:
             'As a developer, I constantly look for ways to improve code quality and dev experience. I adopt patterns, technologies and introduce tools to help speed up the engineering process, increase test coverage, create test plans, automate pipelines, track errors and monitor performance.',
     },
     {
         title: 'Explore, learn and grow together',
         chips: ['Leadership'],
+        chipColor: 'warning',
         content:
             'I actively research on useful new gadgets in open source community and bring them to the company. Meanwhile, I organize ad hoc training and knowledge sharing sessions to onboard new members, learn from each other and share insights towards the future of front end.',
     },
@@ -189,8 +195,10 @@ const IndeedPage: React.FC = () => {
                                         key={`chip-${id}`}
                                         label={chip}
                                         size="small"
-                                        color="success"
-                                        variant="outlined"
+                                        sx={{
+                                            bgcolor: chipColors[story.chipColor],
+                                            color: chipColors.text,
+                                        }}
                                     />
                                 ))}
                             </Stack>

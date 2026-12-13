@@ -1,4 +1,5 @@
 import { type Theme } from '@mui/material';
+import { illustrationColors } from '../../theme';
 
 /**
  * CSS variables consumed by the inlined unDraw illustrations. Accent shapes use
@@ -6,14 +7,15 @@ import { type Theme } from '@mui/material';
  * adapts to light and dark mode.
  */
 export const illustrationVars = (theme: Theme) => {
-    const dark = theme.palette.mode === 'dark';
+    const c = illustrationColors(theme);
     return {
-        color: theme.palette.primary.main,
-        '--illo-ink': dark ? '#e6e8ec' : '#2f2e41',
-        '--illo-ink-soft': dark ? '#aab0ba' : '#3f3d56',
-        '--illo-muted': dark ? '#4a5058' : '#e6e6e6',
-        '--illo-muted-strong': dark ? '#5d646d' : '#cccccc',
-        '--illo-screen': dark ? '#3a3f45' : '#ffffff',
-        '--illo-screen-soft': dark ? '#474d54' : '#f2f2f2',
+        color: c.accent,
+        '--illo-ink': c.ink,
+        '--illo-ink-soft': c.inkSoft,
+        '--illo-muted': c.muted,
+        '--illo-muted-strong': c.mutedStrong,
+        '--illo-screen': c.screen,
+        '--illo-outline': c.outline,
+        '--illo-screen-soft': c.screenSoft,
     };
 };

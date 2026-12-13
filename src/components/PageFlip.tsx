@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { useLocation, type Location } from 'react-router-dom';
 import { useMediaQuery, useTheme, type Theme } from '@mui/material';
+import { pageFlipColors } from '../theme';
 
 const DURATION = 0.8;
 const EASE: [number, number, number, number] = [0.77, 0, 0.175, 1];
@@ -20,6 +21,7 @@ export const PageFlip: React.FC<{
     const [showLoader, setShowLoader] = useState(false);
     const [pendingLocation, setPendingLocation] = useState(location);
     const theme = useTheme();
+    const flip = pageFlipColors(theme);
 
     const isLgUp = useMediaQuery((t: Theme) => t.breakpoints.up('lg'));
     const isSmUp = useMediaQuery((t: Theme) => t.breakpoints.up('sm'));
@@ -52,14 +54,11 @@ export const PageFlip: React.FC<{
         transformOrigin: 'left center',
         zIndex: 99,
         pointerEvents: 'none',
-        backgroundColor: theme.palette.mode === 'dark' ? '#2A2F32' : '#F2F0EF',
+        backgroundColor: flip.sheet,
         willChange: 'transform',
     };
 
-    const rollBackground =
-        theme.palette.mode === 'dark'
-            ? 'linear-gradient(90deg, #1a1a1c 0%, #3f4348 20%, #8a8e94 45%, #b8bcc2 55%, #8a8e94 70%, #3f4348 88%, #1a1a1c 100%)'
-            : 'linear-gradient(90deg, #0d0d0e 0%, #2a2c2e 20%, #55575a 45%, #6f7276 55%, #55575a 70%, #2a2c2e 88%, #0d0d0e 100%)';
+    const rollBackground = flip.roll;
 
     const rollContainerStyle: CSSProperties = {
         position: 'fixed',
@@ -72,8 +71,7 @@ export const PageFlip: React.FC<{
         overflow: 'hidden',
         borderRadius: '3px',
         background: rollBackground,
-        boxShadow:
-            '0 0 28px rgba(0, 0, 0, 0.55), inset 0 34px 26px -22px rgba(0, 0, 0, 0.9), inset 0 -34px 26px -22px rgba(0, 0, 0, 0.9)',
+        boxShadow: `0 0 28px ${flip.rollShadow}, inset 0 34px 26px -22px ${flip.rollShadow}, inset 0 -34px 26px -22px ${flip.rollShadow}`,
         willChange: 'transform',
     };
 
@@ -83,8 +81,7 @@ export const PageFlip: React.FC<{
         left: '-50%',
         width: '200%',
         height: '100%',
-        backgroundImage:
-            'repeating-linear-gradient(90deg, transparent 0, transparent 6px, rgba(0, 0, 0, 0.32) 7px, rgba(0, 0, 0, 0.32) 8px)',
+        backgroundImage: `repeating-linear-gradient(90deg, transparent 0, transparent 6px, ${flip.rollStripe} 7px, ${flip.rollStripe} 8px)`,
         pointerEvents: 'none',
     };
 
@@ -109,8 +106,8 @@ export const PageFlip: React.FC<{
         height: 10,
         [position]: -4,
         borderRadius: '50%',
-        background: 'radial-gradient(ellipse at center, #7a4a1a 0%, #3a1e0a 65%, #1a0d04 100%)',
-        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.6)',
+        background: flip.cap,
+        boxShadow: `0 2px 6px ${flip.rollShadow}`,
         pointerEvents: 'none',
     });
 

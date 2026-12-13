@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react';
 import { easeIn, motion } from 'motion/react';
 import { type Theme, useMediaQuery, useTheme } from '@mui/material';
+import { siteBackground } from '../theme';
 
 /** @deprecated No longer used — page transitions are handled by PageFlip. */
 export const PageTransition = ({
@@ -21,9 +22,7 @@ export const PageTransition = ({
         width: '100%',
         height: '100vh',
         zIndex: 99,
-        backgroundColor: theme.palette.background.default,
-        backgroundImage:
-            theme.palette.mode === 'dark' ? 'url(/imgs/bg-t-dark.png)' : 'url(/imgs/bg-t.png)',
+        ...siteBackground(theme, 'plain'),
     };
 
     return (

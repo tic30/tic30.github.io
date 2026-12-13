@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, Paper } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import { siteBackground } from '../../theme';
 
 const PreloaderScreen = styled(Box)(({ theme }) => ({
     marginLeft: '6.25rem',
@@ -10,8 +11,7 @@ const PreloaderScreen = styled(Box)(({ theme }) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundImage:
-        theme.palette.mode === 'dark' ? 'url(/imgs/bg-t-dark.png)' : 'url(/imgs/bg-t.png)',
+    ...siteBackground(theme, 'plain'),
 }));
 
 const PreloaderContent = styled(Paper)(({ theme }) => ({

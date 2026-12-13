@@ -1,4 +1,5 @@
-import { colors } from '@mui/material';
+import { type Theme } from '@mui/material';
+import { palette } from '../../theme';
 
 export const rolesContainerStyle = {
     display: 'flex',
@@ -25,10 +26,16 @@ export const boxContainerStyle = {
     '&:hover, &:focus': {
         backgroundColor: 'background.action',
     },
+    // Dark: the near-white logo tile darkens slightly while its card is hovered.
+    '&:hover > .MuiPaper-root, &:focus > .MuiPaper-root': (theme: Theme) =>
+        theme.palette.mode === 'dark' ? { backgroundColor: palette.light.background } : {},
 };
 
 export const boxStyle = {
-    backgroundColor: colors.common.white,
+    // Light: same tint as the role card's hover state. Dark: near-white tile,
+    // since the company logos are drawn for light backgrounds.
+    backgroundColor: (theme: Theme) =>
+        theme.palette.mode === 'dark' ? palette.light.surface : theme.palette.background.action,
     width: '8rem',
     height: '8rem',
     display: 'flex',

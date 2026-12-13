@@ -10,6 +10,7 @@ import IndeedPage from '../../components/IndeedPage';
 import OtherWorks from '../../components/OtherWorks';
 import Blogs from '../../components/Blogs';
 import { sectionHeaderSX } from './Home.style';
+import { panelShadow } from '../../theme';
 
 const Home: React.FC = () => {
     return (
@@ -21,9 +22,6 @@ const Home: React.FC = () => {
                 backgroundRepeat: 'no-repeat',
                 backgroundAttachment: 'fixed',
                 backgroundPosition: 'left top',
-                '& section:not(:first-child)': {
-                    backgroundColor: 'background.light',
-                },
             }}
         >
             <Box
@@ -45,34 +43,37 @@ const Home: React.FC = () => {
                     }
                 />
             </Box>
+            {/* One raised panel behind the work and blogs sections, so no seam
+                shows between them. */}
             <Box
-                component="section"
-                id="work"
-                sx={{ borderStartStartRadius: ['2rem', '2rem', '5rem'] }}
+                sx={{
+                    backgroundColor: 'background.light',
+                    boxShadow: panelShadow,
+                    borderStartStartRadius: ['2rem', '2rem', '5rem'],
+                    borderEndStartRadius: ['2rem', '2rem', '5rem'],
+                }}
             >
-                <Container sx={sectionHeaderSX} maxWidth="xl">
-                    <Typography variant="h2">My work</Typography>
-                </Container>
-                <Container maxWidth="xl" sx={{ overflow: 'hidden' }}>
-                    <EverpurePage
-                        illustrations={{
-                            rag: <EverpureIllustration />,
-                            mfe: <MfeIllustration />,
-                            mcp: <McpIllustration />,
-                        }}
-                    />
-                    <IndeedPage />
-                    <OtherWorks />
-                </Container>
-            </Box>
-            <Box
-                component="section"
-                id="blogs"
-                sx={{ pb: '7rem', borderEndStartRadius: ['2rem', '2rem', '5rem'] }}
-            >
-                <Container maxWidth="xl">
-                    <Blogs />
-                </Container>
+                <Box component="section" id="work">
+                    <Container sx={sectionHeaderSX} maxWidth="xl">
+                        <Typography variant="h2">My work</Typography>
+                    </Container>
+                    <Container maxWidth="xl" sx={{ overflow: 'hidden' }}>
+                        <EverpurePage
+                            illustrations={{
+                                rag: <EverpureIllustration />,
+                                mfe: <MfeIllustration />,
+                                mcp: <McpIllustration />,
+                            }}
+                        />
+                        <IndeedPage />
+                        <OtherWorks />
+                    </Container>
+                </Box>
+                <Box component="section" id="blogs" sx={{ pb: '7rem' }}>
+                    <Container maxWidth="xl">
+                        <Blogs />
+                    </Container>
+                </Box>
             </Box>
         </Box>
     );
