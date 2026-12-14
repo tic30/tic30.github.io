@@ -122,6 +122,13 @@ const buildTheme = (mode: Mode): Theme => {
                 styleOverrides: {
                     root: {
                         overflow: 'hidden',
+                        // overflow clips the ring of an action that fills the
+                        // card, so the card draws it. Direct children only, so
+                        // page-sized panels do not ring for links deep inside.
+                        '&:focus-visible, &:has(> :focus-visible)': {
+                            outline: `2px solid ${c.blue}`,
+                            outlineOffset: 2,
+                        },
                         ...(isDark
                             ? {
                                   backgroundColor: c.surface,
