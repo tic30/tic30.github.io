@@ -8,15 +8,15 @@ import { alpha, createTheme, type Theme, type ThemeOptions } from '@mui/material
  * Role mapping:
  * - blue: primary actions, links, positive emphasis.
  * - rust: accent emphasis in copy, illustration accent, negative state.
- * - gold: decorative fills and borders only. In light mode gold is 1.9:1
+ * - gold: decorative fills and borders only. In light mode gold is 2.4:1
  *   against the background, so it never carries text.
  */
 export const palette = {
     light: {
-        background: '#EAE0CE',
+        background: '#FFFFFF',
         surface: '#F7F1E7',
         text: '#614B3C',
-        /** Solid secondary text tone; 4.9:1 on background, 5.7:1 on surface. */
+        /** Solid secondary text tone; 6.4:1 on background, 5.7:1 on surface. */
         textSecondary: '#715A4A',
         blue: '#315B78',
         rust: '#A64F3D',
@@ -185,7 +185,7 @@ export const siteBackground = (theme: Theme, variant: 'circuit' | 'plain' = 'cir
     // Light mode paints the original grey artwork without the palette blend,
     // so the site background keeps its original color.
     return {
-        backgroundColor: dark ? theme.palette.background.default : '#FFFFFF',
+        backgroundColor: theme.palette.background.default,
         backgroundImage: image,
         backgroundBlendMode: dark ? 'luminosity' : 'normal',
     } as const;
@@ -244,6 +244,7 @@ export const globalStyles = (theme: Theme) => {
     const c = palette[theme.palette.mode];
     return {
         html: { colorScheme: theme.palette.mode },
+        // Mobile Safari tints its status and URL bars with the body color.
         body: { backgroundColor: c.background, color: c.text },
         '::selection': {
             backgroundColor: alpha(c.blue, 0.28),

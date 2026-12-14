@@ -40,11 +40,14 @@ const PageContent: React.FC<{
                     display: 'flex',
                     position: 'fixed',
                     width: '100%',
-                    height: '100vh',
+                    // dvh follows Safari's visible height as its URL bar shows
+                    // and hides; vh is the tallest case and runs under the bar.
+                    height: '100dvh',
                     overflow: 'hidden',
                     flexDirection: isSmUp ? 'row' : 'column',
                     color: theme.palette.text.primary,
-                    backgroundColor: theme.palette.text.primary,
+                    // Safari tints its status bar with this fixed box's color.
+                    backgroundColor: theme.palette.background.default,
                     ...globalStyle,
                 }}
             >

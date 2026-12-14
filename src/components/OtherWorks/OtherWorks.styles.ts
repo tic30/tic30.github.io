@@ -28,7 +28,7 @@ export const boxContainerStyle = {
     },
     // Dark: the near-white logo tile darkens slightly while its card is hovered.
     '&:hover > .MuiPaper-root, &:focus > .MuiPaper-root': (theme: Theme) =>
-        theme.palette.mode === 'dark' ? { backgroundColor: palette.light.background } : {},
+        theme.palette.mode === 'dark' ? { filter: 'brightness(0.95)' } : {},
 };
 
 export const boxStyle = {
@@ -44,7 +44,7 @@ export const boxStyle = {
     alignItems: 'center',
     borderRadius: 4,
     transitionDuration: '0.2s',
-    transitionProperty: 'background-color',
+    transitionProperty: 'background-color, filter',
     boxShadow: 2,
 };
 
