@@ -1,60 +1,119 @@
-import React from 'react';
-import { Box, Button, Paper, Typography, useTheme } from '@mui/material';
-import { type SystemStyleObject } from '@mui/system';
-import { Outlet, useLocation } from 'react-router-dom';
-import { HashLink } from 'react-router-hash-link';
-import { indeedProjects } from '../../constants';
+import React, { useMemo, useState } from 'react';
+import { Box, Paper, useMediaQuery, useTheme } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { dockTestEntries, indeedProjects } from '../../constants';
 import { panelShadow } from '../../theme';
+import {
+    type Orientation,
+    ProjectRoller,
+    type RollerColors,
+    type RollerEntry,
+} from './ProjectRoller';
 
-const thumbnailCardRotate = 11;
-const thumbnailCardSx: SystemStyleObject = {
-    border: 'none',
-    borderRadius: 4,
-    width: ['25%', '200px'],
-    height: ['auto', '25%'],
-    transformStyle: 'preserve-3d',
-    transform: ['none', `rotateY(${thumbnailCardRotate}deg) translateX(0)`],
-    scale: `calc(1 - (${thumbnailCardRotate} / 100))`,
-    transformOrigin: '20% center',
-    transitionDuration: '200ms',
-    transitionProperty: 'transform, opacity',
-    opacity: '0.85',
-};
-const titleSx: SystemStyleObject = {
-    position: 'absolute',
-    inset: 0,
-    p: 1,
-    zIndex: 2,
-    display: 'flex',
-    alignItems: 'center',
-    textAlign: 'center',
-    fontSize: ['0.875rem', '1rem', 'auto'],
+const rollerEntries: RollerEntry[] = [
+    ...indeedProjects.map((p) => ({
+        name: p.name,
+        title: p.title,
+        img: p.img,
+        to: `/projects/${p.name}`,
+    })),
+    ...(import.meta.env.DEV ? dockTestEntries : []),
+    ...Array.from({ length: 2 }, (_, i) => ({
+        name: `coming-${i}`,
+        title: 'Coming soon…',
+        placeholder: true,
+    })),
+];
+
+const RollerDock: React.FC<{ currentPage?: string; orientation: Orientation }> = ({
+    currentPage,
+    orientation,
+}) => {
+    const theme = useTheme();
+    const navigate = useNavigate();
+    const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+    const activeIndex = rollerEntries.findIndex((e) => e.name === currentPage);
+    const [center, setCenter] = useState(Math.max(activeIndex, 0));
+    // Spin the routed project to the middle whenever the route changes.
+    const [prevActive, setPrevActive] = useState(activeIndex);
+    if (prevActive !== activeIndex) {
+        setPrevActive(activeIndex);
+        if (activeIndex >= 0) setCenter(activeIndex);
+    }
+    const colors = useMemo<RollerColors>(
+        () => ({
+            surface: theme.palette.background.paper,
+            text: theme.palette.text.primary,
+            accent: theme.palette.secondary.main,
+            font: String(theme.typography.fontFamily),
+        }),
+        [theme],
+    );
+
+    return (
+        <Box
+            component="nav"
+            aria-label="Projects"
+            sx={{
+                position: 'relative',
+                ...(orientation === 'vertical'
+                    ? { width: { sm: 220, md: 280 }, height: '80vh', mt: '10vh' }
+                    : { width: '100%', height: '9rem', mt: '4.5rem' }),
+                borderRadius: 4,
+                '&:focus-within': {
+                    outline: `2px solid ${theme.palette.primary.main}`,
+                    outlineOffset: orientation === 'vertical' ? 4 : -2,
+                },
+            }}
+        >
+            <ProjectRoller
+                entries={rollerEntries}
+                activeIndex={activeIndex}
+                centerIndex={center}
+                onCenterChange={setCenter}
+                onOpen={(i) => {
+                    const to = rollerEntries[i].to;
+                    if (to) navigate(to);
+                }}
+                colors={colors}
+                reducedMotion={reducedMotion}
+                orientation={orientation}
+            />
+            {/* Keyboard and screen-reader access: focusing a link spins it in. */}
+            <Box component="ul" sx={visuallyHidden}>
+                {rollerEntries
+                    .filter((e) => !e.placeholder)
+                    .map((e) => {
+                        const i = rollerEntries.indexOf(e);
+                        return (
+                            <li key={e.name}>
+                                {e.to ? (
+                                    <Link
+                                        to={e.to}
+                                        aria-current={i === activeIndex ? 'page' : undefined}
+                                        onFocus={() => setCenter(i)}
+                                    >
+                                        {e.title}
+                                    </Link>
+                                ) : (
+                                    <button type="button" onFocus={() => setCenter(i)}>
+                                        {e.title}
+                                    </button>
+                                )}
+                            </li>
+                        );
+                    })}
+            </Box>
+        </Box>
+    );
 };
 
 const Dock: React.FC = () => {
     const theme = useTheme();
     const location = useLocation();
     const currentPage = location.pathname.split('/').at(-1);
-    // Light: inactive cards show the frosted card fill of the Paper beneath.
-    const inactiveBg =
-        theme.palette.mode === 'light' ? 'transparent' : theme.palette.background.default;
-    const thumbnailCardHoverSx: SystemStyleObject = {
-        '&:hover, &.active': {
-            opacity: '1',
-            transform: ['none', `rotateY(${thumbnailCardRotate - 5}deg) translateX(10px)`],
-        },
-    };
-    const btnSx: (active: boolean) => SystemStyleObject = (active) => ({
-        width: '100%',
-        height: '100%',
-        p: 0,
-        color: active ? theme.palette.text.invert : theme.palette.text.primary,
-        backgroundColor: active ? theme.palette.background.invert : inactiveBg,
-        '&:hover': {
-            backgroundColor: theme.palette.background.invert,
-            color: theme.palette.text.invert,
-        },
-    });
+    const isSmUp = useMediaQuery(theme.breakpoints.up('sm'));
 
     return (
         <Box
@@ -65,53 +124,13 @@ const Dock: React.FC = () => {
                 height: ['auto', '100vh'],
                 pl: ['0', '6.25rem'],
                 pb: ['1rem', '0'],
-                overflowX: 'visible',
                 flexShrink: 0,
             }}
         >
-            <Box
-                sx={{
-                    height: ['8rem', '80vh'],
-                    mt: ['4.5rem', '10vh'],
-                    px: '1.25rem',
-                    position: 'relative',
-                    perspective: [0, '300px'],
-                    display: ['flex', 'block'],
-                }}
-            >
-                {indeedProjects.map((p) => (
-                    <Paper
-                        key={`project-thumbnail-${p.name}`}
-                        sx={{ ...thumbnailCardSx, ...thumbnailCardHoverSx }}
-                        className={currentPage === p.name ? 'active' : ''}
-                    >
-                        <Button
-                            component={HashLink}
-                            to={`/projects/${p.name}`}
-                            sx={btnSx(currentPage === p.name)}
-                        >
-                            <Typography variant="h6" sx={titleSx}>
-                                {p.title}
-                            </Typography>
-                        </Button>
-                    </Paper>
-                ))}
-                {Array.from({ length: 2 }).map((_, index) => (
-                    <Paper key={`project-thumbnail-${index}`} sx={thumbnailCardSx}>
-                        <Typography
-                            variant="h6"
-                            sx={{
-                                ...titleSx,
-                                p: 4,
-                                backgroundColor: inactiveBg,
-                                fontColor: theme.palette.text.secondary,
-                            }}
-                        >
-                            Coming...
-                        </Typography>
-                    </Paper>
-                ))}
-            </Box>
+            <RollerDock
+                currentPage={currentPage}
+                orientation={isSmUp ? 'vertical' : 'horizontal'}
+            />
         </Box>
     );
 };
